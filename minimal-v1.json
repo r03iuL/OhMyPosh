@@ -1,0 +1,98 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 4,
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "comment": "--- newline:true adds a blank line above the prompt for TOP margin ---",
+      "segments": [
+        {
+          "type": "os",
+          "style": "diamond",
+          "leading_diamond": "<#BFA8BF>-</> ",
+          "foreground": "#B6D6F2",
+          "template": "{{ .Icon }} "
+        },
+        {
+          "type": "session",
+          "style": "diamond",
+          "foreground": "#BBC4B9",
+          "template": "{{ .UserName }} "
+        },
+        {
+          "type": "path",
+          "style": "diamond",
+          "foreground": "#B6D6F2",
+          "properties": {
+            "home_icon": "home",
+            "style": "agnoster_full"
+          },
+          "template": "<#87CEEB>\uf07b</> {{ .Path }} ",
+          "comment": "--- I updated the icon color to Sky Blue here ---"
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "right",
+      "segments": [
+        {
+          "type": "shell",
+          "style": "diamond",
+          "foreground": "#BFA8BF",
+          "template": "<#fff>\uf120</> {{ .Name }} "
+        },
+        {
+          "type": "sysinfo",
+          "style": "diamond",
+          "foreground": "#BFA8BF",
+          "template": "\uf2db {{ round (div (sub .PhysicalTotalMemory .PhysicalFreeMemory) 1073741824.0) 0 }}/{{ round (div .PhysicalTotalMemory 1073741824.0) 0 }}GB "
+        },
+        {
+          "type": "executiontime",
+          "style": "diamond",
+          "foreground": "#BBC4B9",
+          "properties": {
+            "threshold": 0,
+            "style": "dallas"
+          },
+          "template": "\udb80\udddd {{ .FormattedMs }}s "
+        },
+        {
+          "type": "time",
+          "style": "diamond",
+          "foreground": "#BBC4B9",
+          "properties": {
+            "time_format": "3:04 PM"
+          },
+          "template": "\uf017 {{ .CurrentDate | date .Format }} "
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "comment": "--- This is your typing line ---",
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "#BFA8BF",
+          "template": "\u276f\u276f "
+        }
+      ]
+    }
+  ],
+  "transient_prompt": {
+    "background": "transparent",
+    "foreground": "#BFA8BF",
+    "template": "\u276f _ "
+  },
+  "secondary_prompt": {
+    "foreground": "#BFA8BF",
+    "template": "\u276f\u276f _ "
+  }
+}
